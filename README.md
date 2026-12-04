@@ -159,7 +159,7 @@ If you can reach your server at the url from Step 2, proceed to configuring your
 
 ## Configure your webhooks
 
-Now that your server is running, your webhook endpoint is at the path `/webhook`. In the Heroku example above, this would be `http://mystic-wind-83.herokuapp.com/webhook`.
+Instagram requires a public HTTPS callback URL. Use the `/webhook` path on your app's HTTPS host, for example `https://mystic-wind-83.herokuapp.com/webhook`. Enter the `https://` URL even if the Heroku CLI printed an `http://` URL when it created the app.
 
 Set up your webhooks by following the [Instagram Webhook documentation](https://developers.facebook.com/docs/messenger-platform/instagram/features/webhook) and subscribe to the [`messages`](https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/#messages), [`messaging_postbacks`](https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/#messaging_postbacks), and [`comments`](https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/#comments) webhooks.
 
