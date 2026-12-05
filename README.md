@@ -31,6 +31,12 @@ At this point you should have the following
 - Instagram Account connected to your Page
 - Instagram Account(s) registered as test accounts
 
+### App Review
+
+This sample demonstrates sending and receiving messages, but it is not a complete App Review submission or a guarantee of Advanced Access. For example, it replies to attachments with a generic message; it does not implement a story-mention rewards flow or store message media and remove it when a message is deleted.
+
+If you request Advanced Access for `instagram_manage_messages`, use the App Review instructions in your [App Dashboard](https://developers.facebook.com/apps/) and demonstrate the flows in your own app. Successful testing with this sample does not determine the outcome of that review.
+
 # Installation
 
 You will need:
