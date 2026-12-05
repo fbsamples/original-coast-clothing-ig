@@ -169,6 +169,8 @@ Log in to Instagram as one of the test accounts you added above. Try sending a m
 
 You should see the webhook called in the ngrok terminal tab, and in your application terminal tab.
 
+The App Dashboard's **Test** button sends a sample notification to your callback. It does not verify delivery from the connected Instagram account. If the sample notification arrives but a real message does not, check the startup logs for the Page subscription result. If the subscription was not confirmed, check the linked Page's `/subscribed_apps` registration separately from the subscriptions in the App Dashboard.
+
 If you see a response to your message in messenger, you have fully set up your app! Voilà!
 
 

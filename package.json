@@ -5,7 +5,8 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "lint": "./node_modules/.bin/eslint ."
+    "lint": "./node_modules/.bin/eslint .",
+    "test": "node test/page-subscriptions.js"
   },
   "dependencies": {
     "body-parser": "^1.19.0",

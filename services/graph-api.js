@@ -103,10 +103,15 @@ module.exports = class GraphApi {
     let response = await fetch(url, {
       method: "POST"
     });
-    if (response.ok) {
+    if (!response.ok) {
+      console.warn(`Error setting page subscriptions`, response.statusText);
+      return;
+    }
+    const result = await response.json().catch(() => null);
+    if (result && result.success === true) {
       console.log(`Page subscriptions have been set.`);
     } else {
-      console.warn(`Error setting page subscriptions`, response.statusText);
+      console.warn(`Page subscriptions were not confirmed.`);
     }
   }
 };
