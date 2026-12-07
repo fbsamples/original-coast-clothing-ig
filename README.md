@@ -43,7 +43,7 @@ You will need:
 
 - [Node](https://nodejs.org/en/) 10.x or higher
 - A server for your code. Options include:
-  - Remote server service such as [Heroku](https://www.heroku.com/) or [Glitch](http://glitch.com/)
+  - Remote server service such as [Heroku](https://www.heroku.com/)
   - Local tunneling service such as [ngrok](https://ngrok.com/)
   - Your own webserver
 
@@ -52,11 +52,11 @@ You will need:
 
 ## Using Click Deploy
 
-You can automatically deploy this project to Heroku or Glitch with these buttons.
+You can deploy this project to Heroku with the button below. If you previously hosted the sample on Glitch, choose a new host and update your webhook callback URL; [Glitch project hosting ended in July 2025](https://blog.glitch.com/post/changes-are-coming-to-glitch).
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://bit.ly/2QQE5Qo) &nbsp; [![Remix on Glitch](https://cdn.glitch.com/2703baf2-b643-4da7-ab91-7ee2a2d00b5b%2Fremix-button-v2.svg?v=1622676640618)](https://bit.ly/3wB07G1)
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://bit.ly/2QQE5Qo)
 
-Once your server is configured and running, proceed to configuring your webhooks
+Once your server is configured and running, proceed to configuring your webhooks.
 
 ## Using ngrok
 
