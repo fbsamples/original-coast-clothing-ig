@@ -41,7 +41,7 @@ If you request Advanced Access for `instagram_manage_messages`, use the App Revi
 
 You will need:
 
-- [Node](https://nodejs.org/en/) 10.x or higher
+- [Node.js](https://nodejs.org/en/) 22 or newer (use a supported LTS release; CI tests 22 and 24)
 - A server for your code. Options include:
   - Remote server service such as [Heroku](https://www.heroku.com/)
   - Local tunneling service such as [ngrok](https://ngrok.com/)
