@@ -32,3 +32,4 @@ jobs:
     - run: yarn run lint
     - run: node test/message-greetings.js
     - run: yarn test
+    - run: node test/webhook-batches.js

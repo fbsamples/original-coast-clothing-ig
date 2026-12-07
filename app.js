@@ -95,18 +95,17 @@ app.post("/webhook", (req, res) => {
 
     // Iterate over each entry - there may be multiple if batched
     body.entry.forEach(async function(entry) {
-      // Handle Page Changes event
-      if ("changes" in entry) {
-        let receiveMessage = new Receive();
-        if (entry.changes[0].field === "comments") {
-          let change = entry.changes[0].value;
-          if (entry.changes[0].value) console.log("Got a comments event");
-          return receiveMessage.handlePrivateReply("comment_id", change.id);
+      for (const change of entry.changes || []) {
+        if (change.field === "comments" && change.value) {
+          console.log("Got a comments event");
+          new Receive().handlePrivateReply("comment_id", change.value.id);
         }
       }
 
       if (!("messaging" in entry)) {
-        console.warn("No messaging field in entry. Possibly a webhook test.");
+        if (!("changes" in entry)) {
+          console.warn("No messaging field in entry. Possibly a webhook test.");
+        }
         return;
       }
 
