@@ -86,7 +86,7 @@ module.exports = class Receive {
     if (
       message.includes("start over") ||
       message.includes("get started") ||
-      message.includes("hi")
+      message.split(/[^\p{L}\p{M}\p{N}]+/u).includes("hi")
     ) {
       response = Response.genNuxMessage(this.user);
     } else if (Number(message)) {
