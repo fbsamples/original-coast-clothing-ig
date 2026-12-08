@@ -120,21 +120,23 @@ app.post("/webhook", (req, res) => {
           return;
         }
 
-        // Get the sender IGSID
-        let senderIgsid = webhookEvent.sender.id;
-
-        if (!(senderIgsid in users)) {
-          // First time seeing this user
-          let user = new User(senderIgsid);
-          let userProfile = await GraphApi.getUserProfile(senderIgsid);
-          if (userProfile) {
-            user.setProfile(userProfile);
-            users[senderIgsid] = user;
-            console.log(`Created new user profile`);
-            console.dir(user);
+        // The sender ID is enough to reply when profile enrichment fails.
+        const senderIgsid = webhookEvent.sender.id;
+        let user = users[senderIgsid];
+        if (!user) {
+          user = new User(senderIgsid);
+          try {
+            const userProfile = await GraphApi.getUserProfile(senderIgsid);
+            if (userProfile) {
+              user.setProfile(userProfile);
+              users[senderIgsid] = user;
+              console.log(`Created new user profile`);
+            }
+          } catch (_error) {
+            console.warn("Could not load an optional Instagram user profile.");
           }
         }
-        let receiveMessage = new Receive(users[senderIgsid], webhookEvent);
+        let receiveMessage = new Receive(user, webhookEvent);
         return receiveMessage.handleMessage();
       });
     });
