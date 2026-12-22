@@ -45,9 +45,12 @@ vm.runInNewContext(
 );
 const Receive = moduleFixture.exports;
 function handle(text) {
-  return new Receive({ igsid: "test-sender", name: "Sample" }, {
-    message: { text }
-  }).handleTextMessage();
+  return new Receive(
+    { igsid: "test-sender", name: "Sample" },
+    {
+      message: { text }
+    }
+  ).handleTextMessage();
 }
 
 assert.strictEqual(handle("Shipping help"), "CARE_HELP");

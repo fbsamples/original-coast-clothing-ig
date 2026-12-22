@@ -158,7 +158,7 @@ function verifyRequestSignature(req, res, buf) {
   const signature = req.headers["x-hub-signature"];
 
   if (!signature) {
-    throw new Error("Couldn't find \"x-hub-signature\" in headers.");
+    throw new Error('Couldn\'t find "x-hub-signature" in headers.');
   } else {
     const elements = signature.split("=");
     const signatureHash = elements[1];
